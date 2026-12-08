@@ -200,7 +200,7 @@ function renderAlbum() {
     main.innerHTML = `<div class="empty-state">Album not found. <a href="index.html">&larr; Back home</a></div>`;
     return;
   }
-  document.title = album.title + " \u2014 My Music";
+  document.title = album.title + " \u2014 Vinyl Shelf";
   main.innerHTML = `
     <a class="back-link" href="index.html">&larr; All albums</a>
     <div class="album-hero">
