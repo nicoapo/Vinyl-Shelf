@@ -1,39 +1,48 @@
-# My Music Site
+# Vinyl Shelf 🎵
 
-A simple, fast, dependency-free website for streaming the music I own.
+**A tiny, dependency-free website for streaming the music you own.**
 
-## How it works
+Drop your audio files in a folder, describe them in one data file, and you get a clean album browser with a persistent audio player — hosted free on GitHub Pages. No build step, no frameworks, no accounts.
 
-- `index.html` — album grid home page with search
-- `album.html` — album page with a track list and "Play all"
-- `js/site.js` — player + rendering logic (player keeps playing while you browse albums)
-- `css/style.css` — styling
-- `data/albums.js` — **your library. This is the only file you normally edit.**
+[**Live demo →**](#) *(add your Pages URL here after first deploy)*
 
-## Add your music (3 steps)
+## Features
 
-1. **Upload audio files** — GitHub web UI: *Add file → Upload files* → put them
-   in `music/<album-folder>/`. (Or use GitHub Desktop / git.)
-2. **Edit `data/albums.js`** — copy one of the placeholder album blocks, change
-   the `id`, `title`, `artist`, `year`, `description`, and `tracks`. Each track
-   needs a `title` and `src` path like `music/my-album/01.mp3`.
-3. **Commit** — the site updates automatically.
+- 🏠 Album grid home page with instant search
+- 💿 Per-album pages with track listings and "Play all"
+- ▶️ Sticky player bar (play/pause, next/prev, seek, volume) that keeps playing while you browse
+- 🎨 Auto-generated gradient covers for albums without artwork
+- 📱 Responsive, dark-themed, zero dependencies
 
-Covers are optional: drop images in `covers/` and set `cover` in the album, or
-leave it out and the site generates a nice gradient letter cover.
+## Quick start
 
-## Turn on GitHub Pages (one time)
+1. **Fork** this repo (or click *Use this template*).
+2. **Upload your music** to `music/<album-folder>/` — GitHub web UI: *Add file → Upload files*.
+3. **Edit `data/albums.js`** — copy a placeholder album block and fill in your title, artist, year, description, and track paths. This is the only file you normally touch.
+4. **Enable GitHub Pages**: *Settings → Pages → Source: Deploy from a branch → main / root*.
+5. Your site goes live at `https://<your-username>.github.io/<repo-name>/`.
 
-1. Go to **Settings → Pages** in this repository.
-2. Under *Build and deployment → Source*, choose **Deploy from a branch**.
-3. Branch: **main**, folder: **/ (root)** → Save.
-4. Your site appears at `https://nicoapo.github.io/my-music-site/`
-   (may take a minute the first time).
+## How it's organized
+
+| Path | Purpose |
+|---|---|
+| `data/albums.js` | **Your library** — albums, tracks, covers. Edit this. |
+| `music/` | Your audio files, one subfolder per album |
+| `covers/` | Optional album artwork (auto-generates if missing) |
+| `js/site.js` | Player + rendering logic |
+| `css/style.css` | Styling (theme colors are CSS variables at the top) |
+| `index.html` / `album.html` | The two pages |
 
 ## Tips
 
-- Browser streaming works best with **MP3 (192 kbps)** or **AAC/M4A**.
-- GitHub repos are fine up to ~1 GB. If your library grows past that, use a
-  free object store (Cloudflare R2, Backblaze B2) and put full `https://` URLs
-  in the `src` fields — everything else keeps working.
-- To change the site name, edit the "♫ My Music" text in both HTML files.
+- Browser streaming works best with **MP3 (~192 kbps)** or **AAC/M4A**.
+- GitHub repos are comfortable up to ~1 GB. For larger libraries, use free object storage (Cloudflare R2, Backblaze B2) and put full `https://` URLs in the `src` fields of `data/albums.js` — everything keeps working.
+- Want a different name/brand? Search for "My Music" in the HTML files and CSS variables in `css/style.css`.
+
+## Contributing
+
+PRs welcome — bug fixes, styling, new player features. If you fork it to run your own shelf, I'd love to see it.
+
+## License
+
+MIT — use it, fork it, make it yours.
